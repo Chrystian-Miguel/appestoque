@@ -33,13 +33,31 @@ public class ProductController {
     @DELETE
     @Path("/{id}")
     public Response deleteProduct(@PathParam("id") UUID id) {
-        productService.deleteProduct(id);
-        return Response.noContent().build();
+        String mensagem = productService.deleteProduct(id);
+        return Response.ok(mensagem).build();
     }
 
     @GET
     public Response findAll(@QueryParam("page") @DefaultValue("0") Integer page,
                             @QueryParam("pageSize") @DefaultValue("10") Integer pageSize) {
         return Response.ok(productService.findAll(page, pageSize)).build();
+    }
+
+    @GET
+    @Path("/search")
+    public Response findProduct(@QueryParam("name") String name) {
+        return Response.ok(productService.findProduct(name)).build();
+    }
+    @GET
+    @Path("/{name}/products")
+    public Response getProductsByRawMaterial(@PathParam("name") String name) {
+        return Response.ok(productService.findProductsByRawMaterial(name)).build();
+
+    }
+
+    @GET
+    @Path("/calculate-production")
+    public Response calculate() {
+        return Response.ok(productService.calculateMaxProduction()).build();
     }
 }

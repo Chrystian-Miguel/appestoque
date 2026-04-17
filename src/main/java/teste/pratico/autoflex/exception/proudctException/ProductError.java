@@ -1,4 +1,4 @@
-package teste.pratico.autoflex.exception;
+package teste.pratico.autoflex.exception.proudctException;
 
 
 public class ProductError extends RuntimeException {

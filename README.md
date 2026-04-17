@@ -1,85 +1,3 @@
-# appestoque
-
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
-
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
-
-## Running the application in dev mode
-
-You can run your application in dev mode that enables live coding using:
-
-```shell script
-./mvnw quarkus:dev
-```
-
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
-
-## Packaging and running the application
-
-The application can be packaged using:
-
-```shell script
-./mvnw package
-```
-
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
-
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
-
-If you want to build an _über-jar_, execute the following command:
-
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
-
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
-
-## Creating a native executable
-
-You can create a native executable using:
-
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/appestoque-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): A Jakarta REST implementation utilizing build time processing and Vert.x. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it.
-- Flyway ([guide](https://quarkus.io/guides/flyway)): Handle your database schema migrations
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- JDBC Driver - Oracle ([guide](https://quarkus.io/guides/datasource)): Connect to the Oracle database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
-\
-
 
 
 # 🏭 Sistema de Gerenciamento de Produção e Estoque
@@ -140,38 +58,51 @@ O grande diferencial desta aplicação é o algoritmo de cálculo de produção.
 
 ---
 
+# 🚀 Autoflex - Sistema de Gestão de Produção
+
+Este projeto é uma API REST desenvolvida para o desafio técnico da **Autoflex**, focada na gestão de matérias-primas, produtos e otimização de produção industrial.
+
 ## 🛠️ Tecnologias Utilizadas
 
-### Backend
-* **Java** e **Quarkus** - *Escolhido por sua alta performance e inicialização rápida.*
-* **Hibernate / Panache** - *ORM para persistência de dados.*
-* **Oracle DB** - *Banco de dados relacional sugerido.*
-* **Flyway** - *Controle de versão e migração de banco de dados.*
+* **Java 21** (LTS)
+* **Quarkus Framework** (Alta performance e baixo consumo de memória)
+* **Hibernate Panache** (Active Record Pattern)
+* **Oracle Database** (Produção/Dev) & **H2 Database** (Testes)
+* **Flyway** (Gerenciamento de migrações de banco de dados)
+* **JUnit 5 & Mockito** (Testes de Unidade e Integração)
+* **Swagger UI** (Documentação interativa da API)
 
-### Frontend
-* **React** - *Construção de interface baseada em componentes.*
-* **Redux** - *Gerenciamento de estado global.*
-* **HTML5 / CSS3** - *Design totalmente responsivo para navegadores modernos.*
+## 🧠 Destaques do Projeto
 
-### Qualidade e Automação
-* **JUnit / Mockito** - *Testes unitários e de integração no backend.*
-* **Cypress** - *Testes ponta a ponta (E2E) no frontend.*
+### 1. Algoritmo de Otimização de Produção (RF004)
+Implementei um **Algoritmo Guloso (Greedy Algorithm)** para o cálculo da capacidade máxima de produção. O sistema prioriza automaticamente os produtos de **maior valor agregado** para maximizar o faturamento bruto da fábrica, respeitando os estoques virtuais e identificando gargalos de matéria-prima.
 
----
+### 2. Qualidade e Testes
+A lógica central de cálculo foi blindada com **Testes de Unidade** utilizando `PanacheMock`. Isso garante que o algoritmo funcione corretamente em diversos cenários (estoque cheio, estoque zerado, priorização de preços) sem depender de um banco de dados externo.
+
+### 3. Usabilidade da API
+* Filtros inteligentes (busca por nome ignore case).
+* Tratamento de exceções personalizado (`ExceptionMappers`) que retorna mensagens amigáveis ao invés de stack traces.
+* Documentação completa via Swagger.
 
 ## 🚀 Como Executar
 
 ### Pré-requisitos
-* JDK 17+
-* Node.js & npm
-* Oracle Database (Local ou container Docker)
+* Java 21 instalado.
+* Maven 3.9+.
+* Docker (Opcional, para Dev Services).
 
-### Rodando o Backend (API)
-1. Clone o repositório.
-2. Navegue até o diretório do backend.
-3. Configure o arquivo `application.properties` com suas credenciais do Oracle DB.
-4. Inicie o servidor de desenvolvimento Quarkus:
-   ```bash
-   ./mvnw compile quarkus:dev
+### Passo a Passo
+1.  Clone o repositório.
+2.  Execute o projeto em modo de desenvolvimento:
+    ```bash
+    ./mvnw quarkus:dev
+    ```
+3.  Acesse o Swagger UI para testar os endpoints:
+    `http://localhost:8080/q/swagger-ui`
 
+### Executando os Testes
+Para rodar a suíte de testes automatizados:
+```bash
+./mvnw test
 
