@@ -72,18 +72,6 @@ Este projeto é uma API REST desenvolvida para o desafio técnico da **Autoflex*
 * **JUnit 5 & Mockito** (Testes de Unidade e Integração)
 * **Swagger UI** (Documentação interativa da API)
 
-## 🧠 Destaques do Projeto
-
-### 1. Algoritmo de Otimização de Produção (RF004)
-Implementei um **Algoritmo Guloso (Greedy Algorithm)** para o cálculo da capacidade máxima de produção. O sistema prioriza automaticamente os produtos de **maior valor agregado** para maximizar o faturamento bruto da fábrica, respeitando os estoques virtuais e identificando gargalos de matéria-prima.
-
-### 2. Qualidade e Testes
-A lógica central de cálculo foi blindada com **Testes de Unidade** utilizando `PanacheMock`. Isso garante que o algoritmo funcione corretamente em diversos cenários (estoque cheio, estoque zerado, priorização de preços) sem depender de um banco de dados externo.
-
-### 3. Usabilidade da API
-* Filtros inteligentes (busca por nome ignore case).
-* Tratamento de exceções personalizado (`ExceptionMappers`) que retorna mensagens amigáveis ao invés de stack traces.
-* Documentação completa via Swagger.
 
 ## 🚀 Como Executar
 
