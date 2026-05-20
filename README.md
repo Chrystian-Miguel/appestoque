@@ -1,13 +1,10 @@
-
-
-# 🏭 Sistema de Gerenciamento de Produção e Estoque
+# 🏭 Sistema de Gerenciamento de Produção e Estoque (Autoflex)
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=for-the-badge&logo=quarkus&logoColor=white)
 ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white)
-![Cypress](https://img.shields.io/badge/Cypress-17202C?style=for-the-badge&logo=cypress&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 > **Teste Prático Autoflex** - Uma aplicação web full-stack projetada para gerenciar o estoque de matérias-primas e calcular a capacidade máxima de produção com base na disponibilidade em estoque e na rentabilidade dos produtos.
 
@@ -58,12 +55,9 @@ O grande diferencial desta aplicação é o algoritmo de cálculo de produção.
 
 ---
 
-# 🚀 Autoflex - Sistema de Gestão de Produção
-
-Este projeto é uma API REST desenvolvida para o desafio técnico da **Autoflex**, focada na gestão de matérias-primas, produtos e otimização de produção industrial.
-
 ## 🛠️ Tecnologias Utilizadas
 
+### Backend
 * **Java 21** (LTS)
 * **Quarkus Framework** (Alta performance e baixo consumo de memória)
 * **Hibernate Panache** (Active Record Pattern)
@@ -72,25 +66,51 @@ Este projeto é uma API REST desenvolvida para o desafio técnico da **Autoflex*
 * **JUnit 5 & Mockito** (Testes de Unidade e Integração)
 * **Swagger UI** (Documentação interativa da API)
 
+### Frontend
+* **React 18**
+* **Vite** (Build tool rápida)
+* **Axios** (Integração com a API REST)
+* **CSS3** (Estilização responsiva)
+
+---
 
 ## 🚀 Como Executar
 
 ### Pré-requisitos
-* Java 21 instalado.
+* Java 21+ instalado.
+* Node.js 18+ e npm instalados.
 * Maven 3.9+.
-* Docker (Opcional, para Dev Services).
+* Docker (Opcional, para Dev Services do Quarkus no banco de dados).
 
-### Passo a Passo
-1.  Clone o repositório.
-2.  Execute o projeto em modo de desenvolvimento:
-    ```bash
-    ./mvnw quarkus:dev
-    ```
-3.  Acesse o Swagger UI para testar os endpoints:
-    `http://localhost:8080/q/swagger-ui`
+### Executando o Backend
+1. Navegue até o diretório raiz do projeto.
+2. Execute o projeto Quarkus em modo de desenvolvimento:
+   ```bash
+   ./mvnw quarkus:dev
+   ```
+   *(A API estará disponível em `http://localhost:8080` e o Swagger UI em `http://localhost:8080/q/swagger-ui`)*
 
-### Executando os Testes
+### Executando o Frontend
+1. Abra um novo terminal e navegue até a pasta `frontend`:
+   ```bash
+   cd frontend
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+   *(A aplicação web estará disponível em `http://localhost:5173` - porta padrão do Vite)*
+
+---
+
+## 🧪 Testes
+
+### Executando os Testes do Backend
 Para rodar a suíte de testes automatizados:
 ```bash
 ./mvnw test
-
+```
