@@ -1,4 +1,4 @@
-# 🏭 Sistema de Gerenciamento de Produção e Estoque (Autoflex)
+# 🏭 Sistema de Gerenciamento de Produção e Estoque 
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=for-the-badge&logo=quarkus&logoColor=white)
@@ -6,7 +6,7 @@
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-> **Teste Prático Autoflex** - Uma aplicação web full-stack projetada para gerenciar o estoque de matérias-primas e calcular a capacidade máxima de produção com base na disponibilidade em estoque e na rentabilidade dos produtos.
+> **Teste Prático ** - Uma aplicação web full-stack projetada para gerenciar o estoque de matérias-primas e calcular a capacidade máxima de produção com base na disponibilidade em estoque e na rentabilidade dos produtos.
 
 ---
 
